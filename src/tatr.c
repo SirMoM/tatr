@@ -1327,6 +1327,9 @@ bool summary_run(Command *self, const char *program_name, int argc, char **argv)
 }
 
 bool help_run(Command *self, const char *program_name, int argc, char **argv);
+bool serve_run(Command *self, const char *program_name, int argc, char **argv){
+    printf("SERVE TODO\n");
+};
 
 bool version_run(Command *self, const char *program_name, int argc, char **argv)
 {
@@ -1444,6 +1447,14 @@ Command commands[] = {
         .signature = "[OPTIONS] <QUERY>",
         .run = untag_run,
         .deprecated = true,
+    },
+    {
+        .name = "serve",
+        .short_description = "Serve Task with a miniatur HTTP Server",
+        .signature = "[OPTIONS]",
+        .run = serve_run,
+        .deprecated = false,
+
     },
     {
         .name = "help",

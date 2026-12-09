@@ -76,7 +76,7 @@ bool serve(){
 
         assert(client_addrlen == sizeof(client_addr));
 
-        handle_request(client_fd, &client_addr, &request_memory);
+        bool res = handle_request(client_fd, &client_addr, &request_memory);
         request_memory.size = 0;
 
         err = close(client_fd);
@@ -86,7 +86,7 @@ bool serve(){
             return false;
         }
     }
-    return true;
+    return res;
 }
 
 int http_error(int fd, int code, const char *format, ...)
@@ -108,4 +108,5 @@ bool handle_request(int fd, struct sockaddr_in *addr, Memory *memory)
     printf("%.*s", (int)request_buffer_size, request_buffer);
     const char* http = "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhallo";
     dprintf(fd,http);
+    return true;
 }

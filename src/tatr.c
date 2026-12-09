@@ -26,6 +26,7 @@
 #include "task.h"
 #include "build.h"
 #include "cli.h"
+#include "serve.h"
 
 #include <inttypes.h>
 
@@ -1328,7 +1329,7 @@ bool summary_run(Command *self, const char *program_name, int argc, char **argv)
 
 bool help_run(Command *self, const char *program_name, int argc, char **argv);
 bool serve_run(Command *self, const char *program_name, int argc, char **argv){
-    printf("SERVE TODO\n");
+    return serve();
 };
 
 bool version_run(Command *self, const char *program_name, int argc, char **argv)
@@ -1585,6 +1586,7 @@ int main(int argc, char **argv)
 #include "update.c"
 #include "task.c"
 #include "cli.c"
+#include "serve.c"
 
 #define NOB_IMPLEMENTATION
 #define NOB_OVERWRITE_TEMP_ON_REWIND

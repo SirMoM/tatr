@@ -71,6 +71,7 @@ void cc(Cmd *cmd, Compiler compiler)
 
     cmd_append(cmd, "-Wall");
     cmd_append(cmd, "-Wextra");
+    cmd_append(cmd, "-Wformat-security");
     cmd_append(cmd, "-Wswitch-enum");
     cmd_append(cmd, "-Wno-unused-function");
     cmd_append(cmd, "-I"THIRDPARTY_FOLDER);

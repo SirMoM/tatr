@@ -1451,7 +1451,7 @@ Command commands[] = {
     },
     {
         .name = "serve",
-        .short_description = "Serve Task with a miniatur HTTP Server",
+        .short_description = "Serve tasks over a minimal HTTP server",
         .signature = "[OPTIONS]",
         .run = serve_run,
         .deprecated = false,
